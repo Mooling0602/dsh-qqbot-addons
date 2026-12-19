@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ 扩展",
+    "description": "在官方 QQ 插件之上补五个工具：bridge_send 把消息投递进指定会话，bridge_control 管理转发范围并查看发送身份，session_create 在配置的工作区里新建会话，voice_say 用官方朗读的音色把文字合成语音发到 QQ，voice_list 列出可选音色。被跟踪会话的回复会自动转发到 QQ；身份直接复用官方插件，不用再填 appId。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

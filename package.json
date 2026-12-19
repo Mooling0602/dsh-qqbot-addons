@@ -1,0 +1,80 @@
+{
+  "name": "dsh-qqbot-addons",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "QQ add-ons on top of the official QQ bot plugin: session bridge, session creation, and voice replies through the host read-aloud TTS",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./client": "./client.js",
+    "./client.js": "./client.js"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-locale"
+      ],
+      "external": [
+        "@deepseek-ai/dsh-client-store",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/smoke.ts",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:client": "node test/client-smoke.mjs",
+    "test:all": "node test/smoke.ts && node test/client-smoke.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/cosmokit": "^1.10.1",
+    "@deepseek-ai/schemastery": "^3.20.0",
+    "silk-wasm": "^3.7.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2"
+  },
+  "files": [
+    "index.ts",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "client.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mooling0602/dsh-qqbot-addons.git"
+  },
+  "homepage": "https://github.com/Mooling0602/dsh-qqbot-addons#readme",
+  "bugs": {
+    "url": "https://github.com/Mooling0602/dsh-qqbot-addons/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "qqbot",
+    "qq",
+    "tts",
+    "bridge"
+  ]
+}

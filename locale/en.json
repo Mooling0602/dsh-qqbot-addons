@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ add-ons",
+    "description": "Adds five tools on top of the official QQ bot plugin: bridge_send dispatches a message into another session, bridge_control manages which sessions are forwarded and reports the sender status, session_create starts a new session in the configured workspace, voice_say speaks text as a QQ voice message through the read-aloud voice, and voice_list shows the voices you can pick. While a session is watched, its replies are forwarded to QQ; the official plugin's appId and openid are reused, so nothing needs to be filled in again.",
+    "detail": "docs/DETAIL.md"
+  }
+}

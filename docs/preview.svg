@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <rect width="640" height="300" fill="none"/>
+  <g stroke="#9aa3ad" stroke-width="2.5" fill="none">
+    <rect x="24" y="42" width="252" height="216" rx="16"/>
+    <rect x="48" y="72" width="176" height="20" rx="10" fill="#9aa3ad" stroke="none" opacity="0.55"/>
+    <rect x="48" y="112" width="204" height="14" rx="7" fill="#9aa3ad" stroke="none" opacity="0.35"/>
+    <rect x="48" y="140" width="150" height="14" rx="7" fill="#9aa3ad" stroke="none" opacity="0.35"/>
+    <rect x="48" y="186" width="120" height="34" rx="10"/>
+    <rect x="180" y="186" width="72" height="34" rx="10"/>
+  </g>
+  <g stroke="#12b7f5" stroke-width="3" stroke-linecap="round" fill="none">
+    <path d="M292 150 H340"/>
+  </g>
+  <polygon points="340,142 356,150 340,158" fill="#12b7f5"/>
+  <rect x="372" y="86" width="232" height="86" rx="18" fill="#12b7f5" opacity="0.16"/>
+  <rect x="372" y="86" width="232" height="86" rx="18" fill="none" stroke="#12b7f5" stroke-width="2.5"/>
+  <polygon points="400,114 400,144 426,129" fill="#12b7f5"/>
+  <g stroke="#12b7f5" stroke-width="5" stroke-linecap="round">
+    <path d="M450 141 v-24"/>
+    <path d="M468 147 v-36"/>
+    <path d="M486 150 v-42"/>
+    <path d="M504 144 v-30"/>
+    <path d="M522 148 v-38"/>
+    <path d="M540 142 v-26"/>
+    <path d="M558 146 v-34"/>
+  </g>
+  <rect x="372" y="196" width="168" height="62" rx="16" fill="#9aa3ad" opacity="0.18"/>
+  <rect x="372" y="196" width="168" height="62" rx="16" fill="none" stroke="#9aa3ad" stroke-width="2.5"/>
+  <rect x="392" y="214" width="128" height="12" rx="6" fill="#9aa3ad" opacity="0.7"/>
+  <rect x="392" y="234" width="92" height="12" rx="6" fill="#9aa3ad" opacity="0.45"/>
+</svg>
