@@ -58,7 +58,7 @@ export function apply(ctx: PluginContext, rawConfig?: Partial<AddonConfig>): voi
       name: 'bridge_send',
       host: 'independent',
       description:
-        'Send a user message into another existing DSH session on the user\'s behalf, so that session runs a turn. Pass notify: true to append this session\'s id, so that session can reply back to you with bridge_send.',
+        'Send a user message into another existing DSH session on the user\'s behalf, so that session runs a turn. By default the message steers: it is inserted at the next step boundary of a running turn without waiting for that turn to finish, and starts a turn when the session is idle. Pass notify: true to append this session\'s id, so that session can reply back to you with bridge_send.',
       parameters: {
         type: 'object',
         properties: {
@@ -70,7 +70,7 @@ export function apply(ctx: PluginContext, rawConfig?: Partial<AddonConfig>): voi
           mode: {
             type: 'string',
             enum: ['queue', 'steer'],
-            description: 'queue (default) waits for a running turn to finish; steer inserts immediately.',
+            description: 'steer (default) inserts at the next step boundary without waiting for the running turn to finish; queue waits for the running turn to finish.',
           },
           notify: {
             type: 'boolean',
@@ -85,7 +85,7 @@ export function apply(ctx: PluginContext, rawConfig?: Partial<AddonConfig>): voi
         const sessionId = String(args.sessionId ?? '').trim()
         const text = String(args.text ?? '')
         if (sessionId === '' || text.trim() === '') return '失败：sessionId 与 text 都不能为空。'
-        return bridge.sendToSession(sessionId, text, args.mode === 'steer' ? 'steer' : 'queue', exec?.signal,
+        return bridge.sendToSession(sessionId, text, args.mode === 'queue' ? 'queue' : 'steer', exec?.signal,
           args.notify === true, typeof exec?.agent?.id === 'string' ? exec.agent.id : undefined)
       },
     })
@@ -171,7 +171,7 @@ export function apply(ctx: PluginContext, rawConfig?: Partial<AddonConfig>): voi
         ]
         const text = typeof args.text === 'string' ? args.text.trim() : ''
         if (text !== '') {
-          lines.push('', await bridge.sendToSession(created.sessionId, text, 'queue', exec?.signal, true,
+          lines.push('', await bridge.sendToSession(created.sessionId, text, 'steer', exec?.signal, true,
             typeof exec?.agent?.id === 'string' ? exec.agent.id : undefined))
         }
         else lines.push('', '它的回复会转发到 QQ。要给它派任务，用 bridge_send。')

@@ -34,7 +34,7 @@ dsh plugin --profile desktop add ./dsh-qqbot-addons
 
 | 工具 | 作用 |
 |---|---|
-| `bridge_send` | 以用户身份把一条消息投递进指定会话（`queue` 排队 / `steer` 插队），让它跑一轮。传 `notify: true` 会在正文末尾附上调用方会话 id，目标会话拿它就能用 `bridge_send` 回信；不影响 QQ 转发。 |
+| `bridge_send` | 以用户身份把一条消息投递进指定会话，让它跑一轮。默认是 `steer` **插话发送**：目标会话空闲时直接开始一轮，正在运行时不等整轮结束，而是在下一个步骤边界插入；只有显式传 `mode: 'queue'` 才会排到当前轮结束之后。传 `notify: true` 会在正文末尾附上调用方会话 id，目标会话拿它就能用 `bridge_send` 回信；不影响 QQ 转发。 |
 | `bridge_control` | `add` / `remove` / `list` / `status` / `test` / `watch-all`：管理转发范围，查看身份、统计、TTS 状态。 |
 | `session_create` | 新建会话，可选 `cwd`（默认取官方插件配置）与首个任务 `text`。建完自动跟踪，回复会转发到 QQ。 |
 | `voice_say` | 把一段文字合成语音并发到 QQ；只在用户要求语音回复时使用。 |

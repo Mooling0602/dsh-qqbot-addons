@@ -245,14 +245,16 @@ export class Bridge {
 
   /**
    * Deliver a user message. `notify` appends the caller's session id so the target can reply
-   * back to the agent that sent it; QQ forwarding is unaffected.
+   * back to the agent that sent it; QQ forwarding is unaffected. Default mode is `steer`:
+   * an idle session starts a turn, a busy session takes the message at its next step boundary
+   * instead of waiting for the whole turn to finish. `queue` waits for the current turn to end.
    */
-  async sendToSession(sessionId: string, text: string, mode: 'queue' | 'steer' = 'queue',
+  async sendToSession(sessionId: string, text: string, mode: 'queue' | 'steer' = 'steer',
     signal?: AbortSignal, notify = false, caller?: string): Promise<string> {
     const controller = this.ctx.get('sessionController') as SessionControllerLike | undefined
     if (controller === undefined) return '失败：宿主没有 sessionController 服务，无法代发。'
     const body = notify && caller !== undefined && caller !== ''
-      ? `${text}\n\n---\n回信地址：我是 ${caller}，用 bridge_send({ sessionId: "${caller}", mode: "queue", text: "…" }) 回我。`
+      ? `${text}\n\n---\n回信地址：我是 ${caller}，用 bridge_send({ sessionId: "${caller}", text: "…" }) 回我。`
       : text
     try {
       const result = await controller.prompt(
