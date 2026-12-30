@@ -247,7 +247,11 @@ check('默认用 steer 插话投递', promptLog.some((line) => line.startsWith('
 check('返回写明 mode=steer', plain.includes('mode=steer'), plain)
 check('默认正文里没有回信地址', promptLog.filter((line) => line.includes('session-one-way')).every((line) => !line.includes('回信地址')), promptLog.join(' | '))
 const queued = String(await sendTool?.execute({ sessionId: 'session-one-way', text: '排到当前轮之后', mode: 'queue' }, { agent: { id: CALLER } }))
-check('显式 mode=queue 仍然排队', queued.includes('mode=queue') && promptLog.some((line) => line.startsWith('queue:session-one-way:')), `${queued} | ${promptLog.join(' | ')}`)
+check('显式 mode=queue 被忽略，仍按 steer 插话',
+  queued.includes('mode=steer')
+    && promptLog.some((line) => line.startsWith('steer:session-one-way:排到当前轮之后'))
+    && !promptLog.some((line) => line.startsWith('queue:')),
+  `${queued} | ${promptLog.join(' | ')}`)
 emit('session-one-way', { type: 'assistant/message', seq: 1, data: { message: { content: [{ type: 'text', text: 'one way reply' }] } } })
 await tick()
 check('回复照常转发', sent.some((message) => message.content.includes('one way reply')))

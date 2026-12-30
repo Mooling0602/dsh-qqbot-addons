@@ -245,12 +245,12 @@ export class Bridge {
 
   /**
    * Deliver a user message. `notify` appends the caller's session id so the target can reply
-   * back to the agent that sent it; QQ forwarding is unaffected. Default mode is `steer`:
+   * back to the agent that sent it; QQ forwarding is unaffected. Always uses `steer`:
    * an idle session starts a turn, a busy session takes the message at its next step boundary
-   * instead of waiting for the whole turn to finish. `queue` waits for the current turn to end.
+   * instead of waiting for the whole turn to finish. Callers cannot opt into `queue`.
    */
-  async sendToSession(sessionId: string, text: string, mode: 'queue' | 'steer' = 'steer',
-    signal?: AbortSignal, notify = false, caller?: string): Promise<string> {
+  async sendToSession(sessionId: string, text: string, signal?: AbortSignal,
+    notify = false, caller?: string): Promise<string> {
     const controller = this.ctx.get('sessionController') as SessionControllerLike | undefined
     if (controller === undefined) return '失败：宿主没有 sessionController 服务，无法代发。'
     const body = notify && caller !== undefined && caller !== ''
@@ -258,7 +258,7 @@ export class Bridge {
       : text
     try {
       const result = await controller.prompt(
-        { requestId: `bridge-${randomUUID()}`, sessionId, mode, content: [{ type: 'text', text: body }] },
+        { requestId: `bridge-${randomUUID()}`, sessionId, mode: 'steer', content: [{ type: 'text', text: body }] },
         signal,
       )
       if (this.config.autoWatch) this.track(sessionId, false)
@@ -271,7 +271,7 @@ export class Bridge {
       const replyLine = notify && caller !== undefined && caller !== ''
         ? `已附上回信地址 ${caller}。`
         : ''
-      return `已投递到 ${sessionId}（mode=${mode}，accepted=${String(result?.accepted ?? true)}）。${watching}${replyLine}`
+      return `已投递到 ${sessionId}（mode=steer，accepted=${String(result?.accepted ?? true)}）。${watching}${replyLine}`
     } catch (error) {
       const code = (error as { code?: unknown })?.code
       return `投递失败 [${String(code ?? 'unknown')}]: ${errorText(error)}`
